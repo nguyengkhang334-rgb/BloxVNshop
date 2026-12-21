@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloxVNStore | Shop Blox Fruits</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#f0f4ff;color:#17233d;
+ font-family:Arial,Helvetica,sans-serif
+}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
+.search{padding:14px 18px}
+.search input{width:100%;padding:16px 20px;border:1px solid #dce3ef;border-radius:22px;font-size:17px;background:#f5f7fc}
+nav{display:flex;overflow-x:auto;background:#1456d9;color:white;white-space:nowrap}
+nav a{padding:20px 17px;color:white;text-decoration:none;font-weight:bold;font-size:17px}
+nav a:hover{background:#0c43b5}
+nav a:first-child{border-bottom:5px solid #ffdf3d}
+main{max-width:900px;margin:auto;padding:20px 16px}
+.banner{
+ min-height:190px;border-radius:24px;overflow:hidden;
+ background:radial-gradient(circle at 80% 30%,#ffe879,#eaa51c 30%,#17284f 70%);
+ display:flex;align-items:center;padding:28px;color:white;
+ box-shadow:0 5px 15px #0002
+}
+.banner h1{font-size:34px;line-height:1.15;margin:0 0 20px;font-weight:900}
+.banner h1 span{color:#ffe13e}
+.banner button{border:0;background:#ffda37;padding:15px 24px;border-radius:15px;font-size:18px;font-weight:bold;box-shadow:0 5px #bd8d0d;cursor:pointer}
+.banner-art{font-size:90px;margin-left:auto;filter:drop-shadow(0 5px 5px #0005)}
+h2{font-size:26px;margin:30px 0 18px}
+.categories,.products,.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.category{
+ height:145px;border-radius:22px;display:flex;align-items:end;padding:16px;
+ color:white;font-size:23px;font-weight:900;text-shadow:0 2px 5px #000;
+ background:linear-gradient(140deg,#8135c9,#170a45);
+ box-shadow:inset 0 -55px 45px #0006;cursor:pointer
+}
+.category:nth-child(2){background:linear-gradient(140deg,#ffe36c,#b66a00)}
+.category:nth-child(3){background:linear-gradient(140deg,#ff5545,#5c0710)}
+.category:nth-child(4){background:linear-gradient(140deg,#35e1e9,#07526e)}
+.hero{
+ margin-top:18px;height:240px;border-radius:22px;
+ background:linear-gradient(120deg,#40140e,#c76a16,#24142d);
+ display:flex;align-items:end;padding:20px;color:white;
+ font-size:24px;font-weight:900;
+ box-shadow:inset 0 -100px 70px #0008
+}
+.price-poster{
+ background:radial-gradient(ellipse at top,#44105e,#10051d 65%);
+ border:4px double #d35aff;border-radius:28px;
+ padding:18px 12px;color:white;box-shadow:0 5px 18px #7d2aa944
+}
+.poster-title{text-align:center;font-size:29px;font-weight:1000;font-style:italic;color:#fff;text-shadow:0 0 12px #ed61ff;margin:12px 0 25px}
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.fruit{text-align:center;min-width:0}
+.fruit-art{height:105px;display:flex;align-items:center;justify-content:center;font-size:75px;filter:drop-shadow(0 0 12px #b74aff)}
+.fruit-name{
+ border:2px solid #d85cff;border-radius:30px;background:#10051d;
+ padding:9px 3px;font-size:17px;font-weight:1000;font-style:italic
+}
+.fruit-price{
+ display:inline-block;min-width:65%;padding:6px 15px;
+ border:2px solid #a943c7;border-radius:0 0 28px 28px;
+ background:#260a38;color:#ffdc35;font-size:27px;font-weight:1000
+}
+.section-heading{display:flex;justify-content:space-between;align-items:center}
+.section-heading a{color:#1558c9;font-weight:bold;text-decoration:none}
+.product-card{
+ background:white;border:1px solid #e1e5ed;border-radius:22px;
+ overflow:hidden;box-shadow:0 3px 8px #0001
+}
+.product-picture{
+ height:145px;display:flex;align-items:center;justify-content:center;
+ font-size:75px;background:linear-gradient(135deg,#a4d9ff,#e5f2ff)
+}
+.product-card:nth-child(2) .product-picture{background:linear-gradient(135deg,#9deaff,#f1fbff)}
+.product-card:nth-child(3) .product-picture{background:linear-gradient(135deg,#c5a2ff,#34205c)}
+.product-card:nth-child(4) .product-picture{background:linear-gradient(135deg,#ffbd57,#702a1a)}
+.product-info{padding:13px}
+.product-info h3{font-size:18px;margin:0 0 12px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center}
+.product-price{color:#1558c9;font-size:19px;font-weight:900}
+.buy{
+ border:0;background:#eaf1ff;color:#1456d9;border-radius:13px;
+ padding:12px 14px;font-size:17px;font-weight:bold;cursor:pointer
+}
+.service-card{
+ background:white;padding:18px;border-radius:18px;
+ border:1px solid #dce4f2;box-shadow:0 3px 9px #0001
+}
+.service-card h3{margin:0 0 12px;font-size:19px}
+.service-price{font-size:23px;color:#1558d9;font-weight:900}
+.service-card p{color:#647087;font-size:14px}
+.contact{
+ background:linear-gradient(135deg,#1258d9,#07358c);
+ color:white;padding:24px;border-radius:22px;margin-top:25px;text-align:center
+}
+.contact h2{margin-top:0}
+.contact a{
+ display:inline-block;background:#ffe044;color:#17233d;
+ padding:14px 24px;border-radius:14px;font-weight:900;
+ text-decoration:none;margin:7px
+}
+footer{text-align:center;padding:25px;color:#647087}
+@media(min-width:650px){
+ .category{height:190px;font-size:27px}
+ .fruit-art{height:150px;font-size:95px}
+ .product-picture{height:210px;font-size:100px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="search">
+  <input id="searchInput" type="search" placeholder="Tìm kiếm sản phẩm..." oninput="searchProducts()">
+ </div>
+ <nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#products">Sản phẩm⌄</a>
+  <a href="#services">Dịch vụ</a>
+  <a href="#contact">Liên hệ</a>
+ </nav>
+</header>
+
+<main id="home">
+ <section class="banner">
+  <div>
+   <h1>KHO<br><span>GAMEPASS</span></h1>
+   <button onclick="document.getElementById('prices').scrollIntoView()">Xem bảng giá ➜</button>
+  </div>
+  <div class="banner-art">🎟️</div>
+ </section>
+
+ <h2>▦ Danh mục sản phẩm</h2>
+ <section class="categories">
+  <div class="category" onclick="goTo('prices')">🍇 Trái ác quỷ</div>
+  <div class="category" onclick="goTo('gamepasses')">🎟️ Gamepass</div>
+  <div class="category" onclick="goTo('weapons')">⚔️ Vũ khí</div>
+  <div class="category" onclick="goTo('accessories')">🏴‍☠️ Phụ kiện</div>
+ </section>
+
+ <div class="hero">🔥 Random Acc Blox Fruits</div>
+
+ <section id="prices">
+  <div class="section-heading">
+   <h2>♨ Bảng giá Blox Fruits</h2>
+   <a href="#prices">Xem tất cả</a>
+  </div>
+  <div class="price-poster">
+   <div class="poster-title">✦ TRÁI ÁC QUỶ ✦</div>
+   <div class="poster-grid" id="fruitList"></div>
+   <div id="gamepasses">
+    <div class="poster-title">✦ GAME PASSES ✦</div>
+    <div class="poster-grid" id="passList"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="products">
+  <h2>Random Acc Blox Fruits</h2>
+  <div class="products">
+   <div class="product-card">
+    <div class="product-picture">🔥</div>
+    <div class="product-info"><h3>Random Acc 29K</h3><div class="product-bottom"><span class="product-price">29.000đ</span><button class="buy" onclick="buy('Random Acc 29K')">🛒</button></div></div>
+   </div>
+   <div class="product-card">
+    <div class="product-picture">❄️</div>
+    <div class="product-info"><h3>Random Acc 49K</h3><div class="product-bottom"><span class="product-price">49.000đ</span><button class="buy" onclick="buy('Random Acc 49K')">🛒</button></div></div>
+   </div>
+   <div class="product-card">
+    <div class="product-picture">🌀</div>
+    <div class="product-info"><h3>Random Acc 99K</h3><div class="product-bottom"><span class="product-price">99.000đ</span><button class="buy" onclick="buy('Random Acc 99K')">🛒</button></div></div>
+   </div>
+   <div class="product-card">
+    <div class="product-picture">🐉</div>
+    <div class="product-info"><h3>Random Acc 149K</h3><div class="product-bottom"><span class="product-price">149.000đ</span><button class="buy" onclick="buy('Random Acc 149K')">🛒</button></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="services">
+  <h2>⚡ Dịch vụ cày thuê Blox Fruits</h2>
+  <div class="services">
+   <div class="service-card">
+    <h3>🚀 Cày 1.000 Level</h3>
+    <div class="service-price">20.000đ</div>
+    <p>Cày cấp độ theo yêu cầu.</p>
+    <button class="buy" onclick="buy('Cày 1000 Level - 20K')">Đặt dịch vụ</button>
+   </div>
+   <div class="service-card">
+    <h3>🌟 Lấy tộc V4</h3>
+    <div class="service-price">120.000đ</div>
+    <p>Hỗ trợ lấy tộc V4.</p>
+    <button class="buy" onclick="buy('Lấy tộc V4 - 120K')">Đặt dịch vụ</button>
+   </div>
+   <div class="service-card">
+    <h3>🔥 Raid</h3>
+    <div class="service-price">50.000đ</div>
+    <p>Nhận hỗ trợ dịch vụ Raid.</p>
+    <button class="buy" onclick="buy('Raid - 50K')">Đặt dịch vụ</button>
+   </div>
+   <div class="service-card">
+    <h3>⚔️ Full chiêu</h3>
+    <div class="service-price">Inbox</div>
+    <p>Liên hệ để được báo giá.</p>
+    <button class="buy" onclick="buy('Dịch vụ Full chiêu')">Đặt dịch vụ</button>
+   </div>
+  </div>
+  <p style="text-align:center;font-weight:bold;color:#1456d9;margin-top:20px">
+   Còn nhiều dịch vụ khác – Liên hệ Zalo để được tư vấn!
+  </p>
+ </section>
+
+ <section id="weapons">
+  <h2>⚔️ Vũ khí</h2>
+  <div class="service-card">Nhận tư vấn và báo giá vũ khí Blox Fruits qua Zalo.</div>
+ </section>
+ <section id="accessories">
+  <h2>🏴‍☠️ Phụ kiện</h2>
+  <div class="service-card">Nhận tư vấn và báo giá phụ kiện qua Zalo.</div>
+ </section>
+
+ <section class="contact" id="contact">
+  <h2>📞 LIÊN HỆ ĐẶT HÀNG</h2>
+  <p>Uy tín – Nhiệt tình – Không lừa dối khách hàng!</p>
+  <a href="https://zalo.me/0929616378" target="_blank">💬 LIÊN HỆ ZALO</a>
+  <a href="https://www.facebook.com/share/1MwMFGumrs/" target="_blank">Facebook</a>
+ </section>
+</main>
+<footer>© 2026 BloxVNStore | Shop Blox Fruits</footer>
+
+<script>
+const fruits=[
+ ["DRAGON WEST","335k","🐉"],["DRAGON EAST","295k","🐲"],
+ ["KITSUNE","75k","🦊"],["MAGNET","50k","🧲"],
+ ["TIGER","25k","🐯"],["YETI","25k","❄️"],
+ ["VENOM","25k","☠️"],["CONTROL","25k","🌀"],
+ ["GAS","20k","💨"],["LIGHTNING","17k","⚡"],
+ ["DOUGH","15k","🍩"],["T-REX","13k","🦖"],
+ ["GRAVITY","10k","🌌"],["SPIRIT","10k","👻"],
+ ["PORTAL","10k","🌀"],["MAMMOTH","10k","🦣"],
+ ["BUDDHA","10k","✨"],["PAIN","8k","💗"],
+ ["SHADOW","8k","🌑"]
+];
+const passes=[
+ ["+1 STORAGE","70k","📦"],["X2 MASTERY","77k","⚔️"],
+ ["X2 BELI","Inbox","💵"],["THUYỀN FAST","Inbox","⛵"],
+ ["X2 DROP","60k","🎁"]
+];
+function render(items,id){
+ document.getElementById(id).innerHTML=items.map(p=>`
+ <div class="fruit">
+  <div class="fruit-art">${p[2]}</div>
+  <div class="fruit-name">${p[0]}</div>
+  <div class="fruit-price">${p[1]}</div>
+ </div>`).join("");
+}
+render(fruits,"fruitList");
+render(passes,"passList");
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function buy(name){
+ const msg=encodeURIComponent("Xin chào BloxVNStore! Mình muốn mua/đặt dịch vụ: "+name);
+ window.open("https://zalo.me/0929616378?text="+msg,"_blank");
+}
+function searchProducts(){
+ const q=document.getElementById("searchInput").value.toLowerCase();
+ document.querySelectorAll(".product-card").forEach(el=>{
+  el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
+ });
+ document.querySelectorAll(".fruit").forEach(el=>{
+  el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
+ });
+}
+</script>
+</body>
+</html>
+
+<section class="contact" id="contact">
+  <h2>📞 LIÊN HỆ BloxVNStore</h2>
+  <p>Uy tín – Nhiệt tình – Không lừa dối khách hàng!</p>
+
+  <a href="https://zalo.me/0929616378" target="_blank">
+    💬 ZALO: 0929616378
+  </a>
+
+  <a href="https://www.facebook.com/share/1MwMFGumrs/" target="_blank">
+    🔵 FACEBOOK CÁ NHÂN
+  </a>
+
+  <a href="https://www.tiktok.com/@mkdzs1tg1?_r=1&_t=ZS-9CPhb03QZIA" target="_blank">
+    🎵 TIKTOK: @mkdzs1tg1
+  </a>
+</section>
