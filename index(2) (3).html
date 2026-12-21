@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152d">
+<title>BloxVNStore | Shop Blox Fruits</title>
+<style>
+:root{--blue:#1857d5;--navy:#10152d;--purple:#8d35d6;--gold:#ffd43b;--bg:#f1f5ff;--ink:#17213b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #17213b18}
+.top{max-width:1100px;margin:auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:900;color:var(--navy)}.brand span{color:var(--blue)}
+.search{max-width:1100px;margin:auto;padding:0 18px 13px;display:flex;gap:8px}
+.search input{flex:1;min-width:0;border:1px solid #dce3f2;border-radius:14px;padding:14px;font-size:16px;background:#f5f7fc}
+.search button,.primary{border:0;border-radius:13px;background:var(--blue);color:white;padding:13px 18px;font-weight:800;cursor:pointer}
+nav{background:var(--blue);display:flex;gap:6px;overflow:auto;padding:0 max(18px,calc((100% - 1064px)/2))}
+nav button{white-space:nowrap;border:0;background:transparent;color:white;font-size:15px;font-weight:800;padding:16px 13px;cursor:pointer}
+nav button.active{border-bottom:4px solid var(--gold)}
+main{max-width:1100px;margin:25px auto;padding:0 18px}
+.hero{border-radius:22px;padding:35px 28px;color:white;background:radial-gradient(circle at 80% 20%,#ffca3a 0,transparent 27%),linear-gradient(115deg,#101b42,#54208c 62%,#e99a20);min-height:190px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;box-shadow:0 10px 24px #19264c22}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 8px}.hero p{margin:0 0 18px;color:#e7eaff}.hero .big{font-size:90px;filter:drop-shadow(0 8px 8px #0005)}
+h2{font-size:25px;margin:30px 0 15px}.sub{color:#64708b;margin-top:-7px;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat{border:0;border-radius:17px;min-height:105px;padding:18px;text-align:left;color:#fff;font-size:19px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#6024a4,#171d48);box-shadow:0 6px 15px #18244b18}
+.cat:nth-child(2n){background:linear-gradient(135deg,#e18a12,#9d3515)}.cat small{display:block;font-size:30px;margin-bottom:7px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar select{border:1px solid #d7dfef;border-radius:10px;padding:10px;background:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #15244a12;border:1px solid #e4e9f3}
+.art{height:145px;display:grid;place-items:center;font-size:72px;background:radial-gradient(circle at 50% 40%,#a43bff,#26104a 68%,#100c23);color:white}
+.card:nth-child(3n+2) .art{background:radial-gradient(circle,#ffc94b,#9c3c12 65%,#2b1120)}
+.card:nth-child(3n) .art{background:radial-gradient(circle,#47dfff,#153c88 65%,#10152d)}
+.info{padding:13px}.info h3{margin:0 0 8px;font-size:17px}.price{color:var(--blue);font-weight:900;font-size:20px}.card-actions{display:flex;gap:8px;margin-top:12px}
+.card-actions button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:800;cursor:pointer}.buy{background:#eaf1ff;color:var(--blue)}.fav{background:#fff0f3;color:#d52d63;max-width:44px}
+.note{background:#fff8dc;border:1px solid #ffe38a;border-radius:13px;padding:13px;margin-top:18px;font-size:13px;color:#69551a}
+footer{margin-top:38px;background:#10152d;color:#e9edff;padding:28px 18px;text-align:center}footer a{color:#ffd43b}
+.modal{display:none;position:fixed;inset:0;background:#080d20b8;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.dialog{background:white;border-radius:20px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto}.dialog h2{margin:0 0 12px}.dialog input,.dialog select,.dialog textarea{width:100%;padding:12px;border:1px solid #d8dfef;border-radius:10px;margin:7px 0 12px;font:inherit}
+.dialog .rowbtn{display:flex;gap:8px;flex-wrap:wrap}.dialog .rowbtn a,.dialog .rowbtn button{flex:1;text-align:center;text-decoration:none;padding:12px;border-radius:11px;border:0;font-weight:900;cursor:pointer}
+.zalo{background:#087be5;color:white}.fb{background:#1877f2;color:white}.close{background:#edf0f7;color:#26324b}
+.adminbar{display:none;margin:18px 0;padding:14px;border-radius:14px;background:#e8f0ff;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.adminbar.show{display:flex}
+.adminbar button{border:0;border-radius:9px;padding:10px 13px;font-weight:800;cursor:pointer;background:#1857d5;color:white}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,1fr)}.art{height:125px}.hero .big{font-size:65px}}
+@media(max-width:420px){.grid{gap:10px}.info{padding:10px}.info h3{font-size:15px}.price{font-size:17px}.hero{padding:25px 20px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">BloxVN<span>Store</span> ⚡</div><button class="primary" onclick="openAdmin()">⚙ Admin</button></div>
+ <div class="search"><input id="search" placeholder="Tìm kiếm sản phẩm..." oninput="render()"><button onclick="render()">⌕</button></div>
+ <nav id="nav">
+  <button class="active" onclick="setCategory('Tất cả',this)">Trang chủ</button>
+  <button onclick="setCategory('Trái ác quỷ',this)">Trái ác quỷ</button>
+  <button onclick="setCategory('Gamepass',this)">Gamepass</button>
+  <button onclick="setCategory('Dịch vụ',this)">Cày thuê</button>
+  <button onclick="setCategory('Random Acc',this)">Random Acc</button>
+ </nav>
+</header>
+<main>
+ <section class="hero"><div><h1>KHO GAMEPASS<br>BLOX FRUITS</h1><p>Shop BloxVNStore • Giá rõ ràng • Liên hệ trực tiếp</p><button class="primary" style="background:#ffd43b;color:#17213b" onclick="setCategory('Gamepass')">Xem bảng giá →</button></div><div class="big">🎟️💰</div></section>
+ <h2>▦ Danh mục sản phẩm</h2>
+ <div class="categories">
+  <button class="cat" onclick="setCategory('Trái ác quỷ')"><small>🍇</small>Trái ác quỷ</button>
+  <button class="cat" onclick="setCategory('Gamepass')"><small>🎟️</small>Gamepass</button>
+  <button class="cat" onclick="setCategory('Vũ khí')"><small>⚔️</small>Vũ khí</button>
+  <button class="cat" onclick="setCategory('Phụ kiện')"><small>🏴‍☠️</small>Phụ kiện</button>
+  <button class="cat" onclick="setCategory('Dịch vụ')"><small>🚀</small>Cày thuê</button>
+  <button class="cat" onclick="setCategory('Random Acc')"><small>🎮</small>Random Acc</button>
+ </div>
+ <div class="adminbar" id="adminbar"><b>🛠 Chế độ Admin đang bật</b><div><button onclick="openProductForm()">+ Thêm sản phẩm</button> <button onclick="logout()">Đăng xuất</button></div></div>
+ <div class="toolbar"><h2 id="sectionTitle">🔥 Bảng giá Blox Fruits</h2><select id="sort" onchange="render()"><option value="default">Sắp xếp mặc định</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></div>
+ <p class="sub">Chọn sản phẩm để xem thông tin và liên hệ đặt hàng.</p>
+ <div class="grid" id="products"></div>
+ <div class="note">⚠️ Giá dịch vụ là mức tham khảo, có thể thay đổi theo tình trạng tài khoản, yêu cầu và thời điểm. Hãy xác nhận giá với shop trước khi đặt. Không gửi mật khẩu hoặc mã xác thực tài khoản cho người lạ.</div>
+</main>
+<footer><b>BloxVNStore</b><p>Uy tín – Tư vấn rõ ràng – Hỗ trợ khách hàng</p><p>Zalo: <a href="https://zalo.me/0929616378" target="_blank" rel="noopener">0929616378</a></p><p><a href="https://www.facebook.com/share/1MwMFGumrs/" target="_blank" rel="noopener">Facebook BloxVNStore</a></p><p>© 2026 BloxVNStore</p></footer>
+
+<div class="modal" id="contactModal"><div class="dialog"><h2 id="modalTitle">Thông tin sản phẩm</h2><p id="modalDesc"></p><p class="price" id="modalPrice"></p><p>Liên hệ shop để kiểm tra tình trạng và xác nhận giá.</p><div class="rowbtn"><a class="zalo" href="https://zalo.me/0929616378" target="_blank" rel="noopener">Chat Zalo</a><a class="fb" href="https://www.facebook.com/share/1MwMFGumrs/" target="_blank" rel="noopener">Facebook</a><button class="close" onclick="closeModal('contactModal')">Đóng</button></div></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><h2>🔐 Đăng nhập Admin</h2><label>Mật khẩu admin</label><input id="adminPass" type="password" placeholder="Nhập mật khẩu"><div class="rowbtn"><button class="primary" onclick="login()">Đăng nhập</button><button class="close" onclick="closeModal('adminModal')">Đóng</button></div><p class="sub">Chỉ dùng để quản lý giao diện demo trên trình duyệt này.</p></div></div>
+<div class="modal" id="productModal"><div class="dialog"><h2 id="formTitle">Thêm sản phẩm</h2><input id="pName" placeholder="Tên sản phẩm"><select id="pCat"><option>Trái ác quỷ</option><option>Gamepass</option><option>Vũ khí</option><option>Phụ kiện</option><option>Dịch vụ</option><option>Random Acc</option></select><input id="pPrice" placeholder="Giá, ví dụ: 20k hoặc Liên hệ"><input id="pIcon" placeholder="Emoji minh họa, ví dụ 🍇"><textarea id="pDesc" placeholder="Mô tả sản phẩm"></textarea><div class="rowbtn"><button class="primary" onclick="saveProduct()">Lưu sản phẩm</button><button class="close" onclick="closeModal('productModal')">Hủy</button></div></div></div>
+
+<script>
+const seed=[
+['Dragon West','Trái ác quỷ','335k','🐉'],['Dragon East','Trái ác quỷ','295k','🐲'],['Kitsune','Trái ác quỷ','75k','🦊'],['Magnet','Trái ác quỷ','50k','🧲'],['Tiger','Trái ác quỷ','25k','🐯'],['Yeti','Trái ác quỷ','25k','❄️'],['Venom','Trái ác quỷ','25k','☠️'],['Control','Trái ác quỷ','25k','🔮'],['Gas','Trái ác quỷ','20k','💨'],['Lightning','Trái ác quỷ','17k','⚡'],['Dough','Trái ác quỷ','15k','🍩'],['T-Rex','Trái ác quỷ','13k','🦖'],['Gravity','Trái ác quỷ','10k','🌌'],['Spirit','Trái ác quỷ','10k','👻'],['Portal','Trái ác quỷ','10k','🌀'],['Mammoth','Trái ác quỷ','10k','🦣'],['Buddha','Trái ác quỷ','10k','✨'],['Pain','Trái ác quỷ','8k','💗'],['Shadow','Trái ác quỷ','8k','🌑'],
+['+1 Storage','Gamepass','70k','📦'],['X2 Mastery','Gamepass','77k','⚔️'],['X2 Beli','Gamepass','Liên hệ','💵'],['Thuyền Fast','Gamepass','Liên hệ','⛵'],['X2 Drop','Gamepass','60k','🎁'],
+['Cày Level 1–700','Dịch vụ','50.000đ','📈'],['Cày Level 700–1500','Dịch vụ','100.000đ','🚀'],['Cày Level 1500–MAX','Dịch vụ','150.000đ','🏆'],['Cày 100 Level (Sea 1)','Dịch vụ','10.000đ','⬆️'],['Cày 100 Level (Sea 2)','Dịch vụ','15.000đ','⬆️'],['Cày 100 Level (Sea 3)','Dịch vụ','20.000đ','⬆️'],
+['Tộc V4 Full Gear','Dịch vụ','99.000–129.000đ','🧬'],['Tộc V4 – Gạt cần','Dịch vụ','30.000đ','⚙️'],['Tộc V4 – 1 Gear','Dịch vụ','Liên hệ','🔧'],['Raid thức tỉnh trái','Dịch vụ','Liên hệ báo giá','🔥'],['Cày 300 Mastery','Dịch vụ','29.000đ','💥'],['Cày 600 Mastery','Dịch vụ','49.000–59.000đ','💥'],['Farm 10.000 điểm F (Fragments)','Dịch vụ','30.000đ','💎'],['Farm 20.000 điểm F (Fragments)','Dịch vụ','60.000đ','💎'],['Farm 5 triệu Beli','Dịch vụ','20.000đ','💰'],['Farm 10 triệu Beli','Dịch vụ','35.000đ','💰'],['Farm 20 triệu Beli','Dịch vụ','60.000đ','💰'],
+['Random Acc 29K','Random Acc','29.000đ','🎮'],['Random Acc 49K','Random Acc','49.000đ','🎮'],['Random Acc 99K','Random Acc','99.000đ','🎮'],['Random Acc 149K','Random Acc','149.000đ','👑'],
+['Kiếm / Vũ khí','Vũ khí','Liên hệ','⚔️'],['Phụ kiện Blox Fruits','Phụ kiện','Liên hệ','🏴‍☠️']
+];
+let products=JSON.parse(localStorage.getItem('blox_products')||'null')||seed.map((x,i)=>({id:i+1,name:x[0],cat:x[1],price:x[2],icon:x[3],desc:'Sản phẩm/dịch vụ Blox Fruits. Nhấn liên hệ để xác nhận chi tiết.'}));
+let category='Tất cả',isAdmin=false,editingId=null;
+function persist(){localStorage.setItem('blox_products',JSON.stringify(products))}
+function setCategory(c,el){category=c;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('sectionTitle').textContent=c==='Tất cả'?'🔥 Bảng giá Blox Fruits':c;render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+ let q=(document.getElementById('search').value||'').toLowerCase(),sort=document.getElementById('sort').value;
+ let list=products.filter(p=>(category==='Tất cả'||p.cat===category)&&(p.name+' '+p.cat).toLowerCase().includes(q));
+ if(sort!=='default')list.sort((a,b)=>{let n=x=>parseInt((x.price||'').replace(/\D/g,''))||999999;return sort==='asc'?n(a)-n(b):n(b)-n(a)});
+ document.getElementById('products').innerHTML=list.map(p=>`<article class="card"><div class="art">${esc(p.icon||'🎮')}</div><div class="info"><h3>${esc(p.name)}</h3><div class="price">${esc(p.price)}</div><div class="card-actions"><button class="buy" onclick="showProduct(${p.id})">🛒 Liên hệ mua</button><button class="fav" onclick="favorite(this)" aria-label="Yêu thích">♡</button></div>${isAdmin?`<div class="card-actions"><button class="buy" onclick="editProduct(${p.id})">Sửa</button><button class="fav" onclick="deleteProduct(${p.id})">Xóa</button></div>`:''}</div></article>`).join('')||'<p>Không tìm thấy sản phẩm.</p>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalDesc').textContent=p.desc||'Sản phẩm Blox Fruits';document.getElementById('modalPrice').textContent=p.price;document.getElementById('contactModal').classList.add('show')}
+function favorite(btn){btn.textContent=btn.textContent==='♡'?'♥':'♡';btn.style.color=btn.textContent==='♥'?'#d52d63':''}
+function openAdmin(){if(isAdmin){document.getElementById('adminbar').classList.add('show');window.scrollTo({top:0,behavior:'smooth'})}else document.getElementById('adminModal').classList.add('show')}
+function login(){if(document.getElementById('adminPass').value==='vmk1604'){isAdmin=true;document.getElementById('adminbar').classList.add('show');closeModal('adminModal');render();alert('Đã bật chế độ Admin!')}else alert('Mật khẩu không đúng!')}
+function logout(){isAdmin=false;document.getElementById('adminbar').classList.remove('show');render()}
+function openProductForm(){if(!isAdmin)return;editingId=null;document.getElementById('formTitle').textContent='Thêm sản phẩm';['pName','pPrice','pIcon','pDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('productModal').classList.add('show')}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editingId=id;document.getElementById('formTitle').textContent='Sửa sản phẩm';document.getElementById('pName').value=p.name;document.getElementById('pCat').value=p.cat;document.getElementById('pPrice').value=p.price;document.getElementById('pIcon').value=p.icon;document.getElementById('pDesc').value=p.desc||'';document.getElementById('productModal').classList.add('show')}
+function saveProduct(){let name=document.getElementById('pName').value.trim();if(!name){alert('Vui lòng nhập tên sản phẩm');return}let item={id:editingId||Date.now(),name,cat:document.getElementById('pCat').value,price:document.getElementById('pPrice').value.trim()||'Liên hệ',icon:document.getElementById('pIcon').value.trim()||'🎮',desc:document.getElementById('pDesc').value.trim()};if(editingId)products=products.map(p=>p.id===editingId?item:p);else products.unshift(item);persist();closeModal('productModal');render()}
+function deleteProduct(id){if(confirm('Bạn chắc chắn muốn xóa sản phẩm này?')){products=products.filter(p=>p.id!==id);persist();render()}}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+render();
+</script>
+</body>
+</html>
